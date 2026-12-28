@@ -1,0 +1,22 @@
+{
+  "status": "PARSIAL_BUKAN_KALENDER_LENGKAP",
+  "tanggal_verifikasi": "2026-12-15",
+  "jumlah_hari": 669,
+  "jumlah_baris_per_jenjang": 2007,
+  "tanggal_libur_sekolah_minimal_satu_jenjang": 56,
+  "unknown_ujian_harian": 669,
+  "jenjang": {
+    "SD": {
+      "libur_positif": 23,
+      "jendela_asesmen": 0
+    },
+    "SMP": {
+      "libur_positif": 23,
+      "jendela_asesmen": 0
+    },
+    "SMA": {
+      "libur_positif": 56,
+      "jendela_asesmen": 25
+    }
+  }
+}

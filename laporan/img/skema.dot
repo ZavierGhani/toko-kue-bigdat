@@ -1,0 +1,14 @@
+graph G { layout=neato; overlap=false; splines=true; bgcolor="white"; pad=0.3; sep="+12";
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.12,0.06"];
+  edge [color="#9a8a86", penwidth=1];
+  node [fillcolor="#fbeaea", color="#C9375F", fontname="DejaVu Sans Bold"];
+  fs [label="fact_stokharian\ngrain: tanggal x produk", pos="0,0!"]; fc [label="fact_cuacaharian\ngrain: tanggal", pos="-3.4,1.6!"];
+  fk [label="fact_kejadianstok\ngrain: tanggal x produk x kejadian", pos="3.9,2.3!"]; fa [label="fact_agregatproduk\ngrain: minggu x produk", pos="0,-2.6!"];
+  fp [label="fact_prediksi_penjualan\ngrain: tanggal x produk x model", pos="2.6,0.9!"];
+  node [fillcolor="#e6f3f1", color="#00897B", fontname="DejaVu Sans"];
+  dt [label="dim_tanggal", pos="-1.2,2.4!"]; dp [label="dim_produk", pos="1.6,-0.9!"]; dkt [label="dim_kategori", pos="3.0,-2.9!"];
+  dl [label="dim_lokasisimpan", pos="4.3,-0.9!"]; djk [label="dim_jeniskue", pos="1.0,-1.9!"]; dlb [label="dim_libur", pos="-3.0,3.1!"];
+  du [label="dim_ujian", pos="-0.9,3.6!"]; dm [label="dim_minggu", pos="-2.2,-2.4!"]; db [label="dim_bulan", pos="-2.6,0.2!"];
+  dkc [label="dim_kondisicuaca", pos="-4.8,0.4!"]; dj [label="dim_jeniskejadian", pos="5.2,3.4!"];
+  fs--dt; fs--dp; fc--dt; fc--dkc; fk--dt; fk--dp; fk--dj; fa--dm; fa--dp; fp--dt; fp--dp;
+  dp--dkt; dp--dl; dp--djk; dt--dlb; dt--du; dt--dm; dt--db; }

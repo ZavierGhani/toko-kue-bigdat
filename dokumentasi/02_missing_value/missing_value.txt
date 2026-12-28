@@ -1,0 +1,21 @@
+  Sumber                  Kolom  Jumlah_Kosong  Persen_Kosong
+    Stok      Stok_Akhir_Manual          72255          98.19
+   Cuaca             preciptype            194          29.00
+   Cuaca             severerisk            669         100.00
+Kalender             nama_libur            636          95.07
+Kalender      nama_cuti_bersama            651          97.31
+Kalender          is_masa_ujian            669         100.00
+Kalender            jenis_ujian            669         100.00
+Kalender       is_libur_sekolah            613          91.63
+Kalender    is_libur_sekolah_sd            646          96.56
+Kalender  is_belajar_mandiri_sd            660          98.65
+Kalender  is_jendela_asesmen_sd            669         100.00
+Kalender      sumber_sekolah_sd            637          95.22
+Kalender   is_libur_sekolah_smp            646          96.56
+Kalender is_belajar_mandiri_smp            660          98.65
+Kalender is_jendela_asesmen_smp            669         100.00
+Kalender     sumber_sekolah_smp            637          95.22
+Kalender   is_libur_sekolah_sma            613          91.63
+Kalender is_belajar_mandiri_sma            660          98.65
+Kalender is_jendela_asesmen_sma            644          96.26
+Kalender     sumber_sekolah_sma            579          86.55

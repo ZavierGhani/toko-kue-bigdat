@@ -1,0 +1,5 @@
+faktor,ingestion_detik,transform_detik,quality_gate_detik,load_dwh_detik,kueri_v_produksi_vs_penjualan_detik,kueri_v_tren_mingguan_detik,kueri_v_evaluasi_produksi_produk_detik,kueri_v_stok_vs_cuaca_kalender_detik,kueri_v_ml_dataset_detik,baris_fakta,sku,ukuran_db_mb,ukuran_fakta_mb,ukuran_csv_mb,total_penjualan,memori_puncak_mb,kueri_mart_total_detik,pipeline_total_detik,baris_per_detik_transform,penjualan_konsisten
+1,11.91,16.79,0.16,2.02,0.41,0.1,0.14,0.66,0.64,73590,110,100.2,9.0,5.1,651438,425.0,1.95,30.9,4383.0,True
+5,62.43,80.4,0.68,9.39,1.58,0.29,0.69,1.47,2.62,367950,550,477.3,47.2,26.1,3257190,1933.0,6.65,152.9,4576.0,True
+10,114.53,168.17,1.44,20.82,3.95,0.71,1.19,2.61,6.14,735900,1100,946.6,94.4,52.5,6514380,3817.0,14.6,305.0,4376.0,True
+15,181.67,244.27,1.87,27.09,5.48,0.98,2.08,3.76,9.25,1103850,1650,1404.3,142.4,79.3,9771570,5699.0,21.55,454.9,4519.0,True

@@ -1,0 +1,14 @@
+ batch_id |       nama_proses       | status | baris_dibaca | baris_dimuat | pesan_error 
+----------+-------------------------+--------+--------------+--------------+-------------
+       11 | transform_clean_v1      | SUKSES |        75038 |        75038 | 
+       10 | ingestion_raw_v1        | SUKSES |        75038 |          669 | 
+        9 | airflow_raw_to_clean_v1 | SUKSES |        75038 |        75038 | 
+        8 | transform_clean_v1      | SUKSES |        75038 |        75038 | 
+        7 | ingestion_raw_v1        | SUKSES |        75038 |         1338 | 
+        6 | transform_clean_v1      | SUKSES |        75038 |        75038 | 
+        5 | ingestion_raw_v1        | SUKSES |        75038 |          669 | 
+        4 | transform_clean_v1      | SUKSES |        75038 |        75038 | 
+        3 | transform_clean_v1      | SUKSES |        75038 |        75038 | 
+        2 | ingestion_raw_v1        | SUKSES |        75038 |          669 | 
+(10 rows)
+

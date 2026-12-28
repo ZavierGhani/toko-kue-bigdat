@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "source": "stok",
+      "path": "raw_sources/Data_harian.csv",
+      "reference": "Majoo export; supplied by owner/user"
+    },
+    {
+      "source": "master_sku",
+      "path": "raw_sources/Master_sku.csv",
+      "reference": "Master SKU supplied by user"
+    },
+    {
+      "source": "cuaca",
+      "path": "prepared_sources/api/665edfa45eee215c3819770b341a5b29a85f3135fcb6d18064f02f52c16a8d38/cuaca_api_dan_riwayat.csv",
+      "reference": "{\"provider\": \"Open-Meteo Historical Weather API\", \"mode\": \"API only (reanalysis)\", \"api_raw_objects\": [\"olilacakes/external_api/open_meteo/157d6e1c78942888ab2f2d26c34743f3da935e4ae54b196f9463955ae9da11fe/response.json\"], \"row_lineage\": \"weather_api_raw_object\"}"
+    },
+    {
+      "source": "kalender",
+      "path": "prepared_sources/api/db8531ab2b244818b505857e766aebe37d2fdfcdc6bb0e011896be7bee287fe8/kalender_api_dan_resmi.csv",
+      "reference": "{\"provider\": \"Nager.Date v3 + official government calendar\", \"api_raw_objects\": [\"olilacakes/external_api/nager_date/5e8f37e465caa9676db6ccd0bb4b5329402434553e900ffbb42f90e03949789e/response.json\", \"olilacakes/external_api/nager_date/94e64dfb3643bf19a16ddca70d8cf1c4ae9964a26ecaf238a84a26e4b7b45cd5/response.json\"], \"school\": \"partial; unknown stays NULL\", \"ramadhan\": \"separate flag; not school holiday by default\", \"exam\": \"not used\"}"
+    }
+  ]
+}

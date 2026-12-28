@@ -1,0 +1,59 @@
+{
+  "rule_version": "clean-v1.1.0",
+  "rows_raw": {
+    "stok": 73590,
+    "master_sku": 110,
+    "cuaca": 669,
+    "kalender": 669
+  },
+  "rows_clean": {
+    "stok": 73590,
+    "master_sku": 110,
+    "cuaca": 669,
+    "kalender": 669
+  },
+  "errors": 0,
+  "warnings": 0,
+  "rules": {},
+  "continuity_system_discrepancies": 1332,
+  "continuity_explained_by_manual": 1332,
+  "continuity_unexplained": 0,
+  "manual_counts_present": 1335,
+  "school_holiday_unknown_days": 613,
+  "exam_actual_unknown_days": 669,
+  "jenis_kue_unmapped_products": 96,
+  "period_start": "2025-01-01",
+  "period_end": "2026-10-31",
+  "completeness_notes": [
+    "Kalender sekolah parsial: NULL bukan false; jendela asesmen berbeda dari ujian aktual.",
+    "Jenis kue selain kategori Kue kering belum dipetakan; kategori dan atribut produk tetap lengkap.",
+    "Curah hujan memakai bin analitik internal dari SQL seed, bukan klasifikasi resmi.",
+    "Masuk dipakai sebagai proksi produksi; flag_habis adalah indikasi stok sistem, bukan bukti permintaan hilang.",
+    "Stok manual dipertahankan untuk audit. Centang tidak digunakan sebagai atribut analitik; nilai asli tetap di raw/payload.",
+    "Penjualan pelanggan dihitung sebagai terjual dikurangi jumlah ditarik."
+  ],
+  "input_snapshot": {
+    "stok": {
+      "sha256": "362dfdaf6ac81de61b8d1bd8671df36631a242d3113f0243b22d2c46078f06f5",
+      "filename": "Data_harian.csv",
+      "expected_rows": 73590
+    },
+    "master_sku": {
+      "sha256": "d19d447457c7216ce2b96779d72de9a6f48d886fd525aa5efae7a16ddfdc5d6b",
+      "filename": "Master_sku.csv",
+      "expected_rows": 110
+    },
+    "cuaca": {
+      "sha256": "4686b006250a306ec16d51d957096123a44374db2f7d10138e824318e4051fba",
+      "filename": "cuaca_banjarbaru_visualcrossing_2025-01-01_2026-10-31.csv",
+      "expected_rows": 669
+    },
+    "kalender": {
+      "sha256": "e3b5d4f2df7f653eacab9cc48b56b790a49cb324248b385a0ff923c2425adc62",
+      "filename": "kalender_nasional_2025-01-01_2026-10-31.csv",
+      "expected_rows": 669
+    }
+  },
+  "mode": "offline",
+  "published": false
+}

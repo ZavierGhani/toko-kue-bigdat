@@ -1,0 +1,187 @@
+// Skema galaxy DWH toko kue. Tempel di https://dbdiagram.io/d
+
+Table fact_agregatproduk {
+  minggu_key int
+  produk_key int
+  hari_tercatat smallint
+  stok_awal_minggu int
+  total_masuk int
+  total_terjual int
+  total_ditarik int
+  total_penjualan_pelanggan int
+  rata_terjual_per_hari decimal
+  jumlah_hari_ditarik smallint
+  jumlah_hari_habis smallint
+  sell_through_mingguan decimal
+  indexes {
+    (minggu_key, produk_key) [pk]
+  }
+}
+
+Table fact_cuacaharian {
+  tanggal_key int [pk]
+  kondisi_cuaca_key int
+  tempmax decimal
+  tempmin decimal
+  humidity decimal
+  precip decimal
+  precip_hours decimal
+}
+
+Table fact_kejadianstok {
+  tanggal_key int
+  produk_key int
+  jenis_kejadian_key int
+  stok_awal int
+  masuk int
+  terjual int
+  jumlah_ditarik int
+  stok_akhir_sistem int
+  indexes {
+    (jenis_kejadian_key, produk_key, tanggal_key) [pk]
+  }
+}
+
+Table fact_prediksi_penjualan {
+  tanggal_key int
+  produk_key int
+  nama_model varchar
+  aktual int
+  prediksi decimal
+  waktu_prediksi timestamp
+  indexes {
+    (nama_model, produk_key, tanggal_key) [pk]
+  }
+}
+
+Table fact_stokharian {
+  tanggal_key int
+  produk_key int
+  stok_awal int
+  masuk int
+  terjual int
+  jumlah_ditarik int
+  penjualan_pelanggan int
+  stok_akhir_sistem int
+  selisih_produksi_jual int
+  sell_through decimal
+  flag_habis bool
+  id_record_sumber varchar
+  stok_akhir_manual int
+  ada_centang bool
+  penjualan_bersih int
+  indexes {
+    (produk_key, tanggal_key) [pk]
+  }
+}
+
+Table dim_bulan {
+  bulan_key int [pk]
+  tahun smallint
+  bulan smallint
+  nama_bulan varchar
+  kuartal smallint
+}
+
+Table dim_jeniskejadian {
+  jenis_kejadian_key int [pk]
+  kode_kejadian varchar
+  keterangan varchar
+  batas_bawah_permintaan bool
+}
+
+Table dim_jeniskue {
+  jenis_kue_key int [pk]
+  jenis_kue varchar
+  lokasi_simpan_key int
+}
+
+Table dim_kategori {
+  kategori_key int [pk]
+  kategori_produk varchar
+}
+
+Table dim_kondisicuaca {
+  kondisi_cuaca_key int [pk]
+  kondisi_cuaca varchar
+  precip_min_mm decimal
+  precip_max_mm decimal
+}
+
+Table dim_libur {
+  libur_key int [pk]
+  is_libur_nasional bool
+  nama_libur varchar
+}
+
+Table dim_lokasisimpan {
+  lokasi_simpan_key int [pk]
+  lokasi_simpan varchar
+  batas_simpan_hari smallint
+}
+
+Table dim_minggu {
+  minggu_key int [pk]
+  tahun_iso smallint
+  minggu_iso smallint
+  tanggal_awal date
+  tanggal_akhir date
+}
+
+Table dim_produk {
+  produk_key int [pk]
+  sku varchar
+  nama_produk varchar
+  ukuran_varian varchar
+  harga_jual decimal
+  satuan varchar
+  kategori_key int
+  jenis_kue_key int
+  lokasi_simpan_key int
+  batas_simpan_hari smallint
+}
+
+Table dim_tanggal {
+  tanggal_key int [pk]
+  tanggal date
+  nama_hari varchar
+  hari_dalam_minggu smallint
+  hari_dalam_bulan smallint
+  is_weekend bool
+  is_libur_sekolah bool
+  libur_key int
+  ujian_key int
+  minggu_key int
+  bulan_key int
+  is_cuti_bersama bool
+  nama_cuti_bersama text
+  status_kalender_sekolah text
+  is_ramadhan bool
+  dasar_libur_sekolah text
+}
+
+Table dim_ujian {
+  ujian_key int [pk]
+  is_masa_ujian bool
+  jenis_ujian varchar
+}
+
+Ref: dim_jeniskue.lokasi_simpan_key > dim_lokasisimpan.lokasi_simpan_key
+Ref: dim_produk.jenis_kue_key > dim_jeniskue.jenis_kue_key
+Ref: dim_produk.kategori_key > dim_kategori.kategori_key
+Ref: dim_produk.lokasi_simpan_key > dim_lokasisimpan.lokasi_simpan_key
+Ref: dim_tanggal.bulan_key > dim_bulan.bulan_key
+Ref: dim_tanggal.libur_key > dim_libur.libur_key
+Ref: dim_tanggal.minggu_key > dim_minggu.minggu_key
+Ref: dim_tanggal.ujian_key > dim_ujian.ujian_key
+Ref: fact_agregatproduk.minggu_key > dim_minggu.minggu_key
+Ref: fact_agregatproduk.produk_key > dim_produk.produk_key
+Ref: fact_cuacaharian.kondisi_cuaca_key > dim_kondisicuaca.kondisi_cuaca_key
+Ref: fact_cuacaharian.tanggal_key > dim_tanggal.tanggal_key
+Ref: fact_kejadianstok.jenis_kejadian_key > dim_jeniskejadian.jenis_kejadian_key
+Ref: fact_kejadianstok.produk_key > dim_produk.produk_key
+Ref: fact_kejadianstok.tanggal_key > dim_tanggal.tanggal_key
+Ref: fact_prediksi_penjualan.produk_key > dim_produk.produk_key
+Ref: fact_prediksi_penjualan.tanggal_key > dim_tanggal.tanggal_key
+Ref: fact_stokharian.produk_key > dim_produk.produk_key
+Ref: fact_stokharian.tanggal_key > dim_tanggal.tanggal_key

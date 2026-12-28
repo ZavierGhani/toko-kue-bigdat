@@ -1,0 +1,40 @@
+flowchart LR
+    subgraph SRC["Sumber data"]
+        A1["CSV stok harian<br/>73.590 baris"]
+        A2["CSV master produk<br/>110 produk"]
+        A3["Open-Meteo API<br/>cuaca harian"]
+        A4["Nager.Date API<br/>+ kalender resmi"]
+    end
+
+    subgraph AF["Apache Airflow, harian 02:00 WITA"]
+        B["Ingestion<br/>validasi API, retry 3x,<br/>fallback snapshot"]
+        C["Data lake MinIO<br/>bucket raw"]
+        D["Staging raw<br/>PostgreSQL"]
+        E["Transform +<br/>aturan kualitas"]
+        R["Reject log"]
+        F["Staging clean"]
+        G{"Quality gate<br/>5 pemeriksaan"}
+        H["Data warehouse<br/>5 fakta, 11 dimensi"]
+        I["Data mart<br/>view"]
+        J["Machine learning<br/>XGBoost vs MA7"]
+    end
+
+    K["Dashboard<br/>Streamlit"]
+    L["Insight dan<br/>rekomendasi"]
+    BK["MinIO<br/>bucket backup"]
+
+    A1 --> B
+    A2 --> B
+    A3 --> B
+    A4 --> B
+    B --> C --> D --> E
+    E --> F
+    E -.-> R
+    F --> G
+    G -- lolos --> H
+    H --> I
+    I --> J
+    I --> K
+    J --> K
+    K --> L
+    H -. "backup pg_dump" .-> BK

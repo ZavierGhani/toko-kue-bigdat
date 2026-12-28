@@ -1,0 +1,77 @@
+{
+  "split_tanggal_akhir_latih": "2026-06-19",
+  "baris_latih": 58850,
+  "baris_uji": 14740,
+  "model_terpilih": {
+    "nama_model": "xgboost",
+    "varian_fitur": "dengan_eksternal",
+    "wape": 0.3147559868656326
+  },
+  "hiperparameter": {
+    "tanpa_eksternal": {
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5
+      },
+      "objective": "count:poisson",
+      "n_estimators": 102
+    },
+    "dengan_eksternal": {
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "min_child_weight": 5
+      },
+      "objective": "count:poisson",
+      "n_estimators": 107
+    }
+  },
+  "uji_signifikansi": [
+    {
+      "model_a": "ma7",
+      "model_b": "xgb_tanpa_eksternal",
+      "selisih_wape": 0.04446434402838295,
+      "batas_bawah_95": 0.03449956794176769,
+      "batas_atas_95": 0.054754434685161876,
+      "berarti": true,
+      "yang_lebih_baik": "xgb_tanpa_eksternal"
+    },
+    {
+      "model_a": "ma7",
+      "model_b": "xgb_dengan_eksternal",
+      "selisih_wape": 0.04498800706261563,
+      "batas_bawah_95": 0.03562195038288656,
+      "batas_atas_95": 0.054987188094334054,
+      "berarti": true,
+      "yang_lebih_baik": "xgb_dengan_eksternal"
+    },
+    {
+      "model_a": "xgb_tanpa_eksternal",
+      "model_b": "xgb_dengan_eksternal",
+      "selisih_wape": 0.0005236630342326795,
+      "batas_bawah_95": -0.0027379762352075453,
+      "batas_atas_95": 0.0037178862777580007,
+      "berarti": false,
+      "yang_lebih_baik": "xgb_dengan_eksternal"
+    }
+  ],
+  "backtest_rolling_origin": {
+    "ma7_baseline": {
+      "min": 0.3551,
+      "max": 0.4118,
+      "mean": 0.3769
+    },
+    "xgboost_dengan_eksternal": {
+      "min": 0.3048,
+      "max": 0.3617,
+      "mean": 0.33
+    },
+    "xgboost_tanpa_eksternal": {
+      "min": 0.307,
+      "max": 0.361,
+      "mean": 0.3299
+    }
+  },
+  "durasi_detik": 62.4
+}

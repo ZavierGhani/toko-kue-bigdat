@@ -1,0 +1,17 @@
+{
+  "periode_awal": "2025-01-01",
+  "periode_akhir": "2026-10-31",
+  "jumlah_hari": 669,
+  "duplikat_tanggal": 0,
+  "tanggal_hilang": 0,
+  "libur_nasional_dalam_periode": 33,
+  "cuti_bersama_dalam_periode": 18,
+  "hari_weekend": 191,
+  "status_sekolah": "Belum terverifikasi; nilai kosong berarti unknown, bukan 0.",
+  "sumber": {
+    "skb2025": "https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2025/",
+    "perubahan2025": "https://kemenkopmk.go.id/index.php/pemerintah-tetapkan-cuti-bersama-18-agustus-2025-untuk-peringatan-hut-ke-80-ri",
+    "skb2026": "https://www.setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2026"
+  },
+  "tanggal_verifikasi": "2026-12-15"
+}

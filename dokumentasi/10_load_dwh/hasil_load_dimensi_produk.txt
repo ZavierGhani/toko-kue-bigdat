@@ -1,0 +1,26 @@
+BEGIN
+LOCK TABLE
+LOCK TABLE
+DO
+SELECT 1
+INSERT 0 9
+INSERT 0 2
+INSERT 0 1
+INSERT 0 110
+DO
+UPDATE 1
+COMMIT
+ produk_sumber | produk_termuat | jenis_belum_dipetakan 
+---------------+----------------+-----------------------
+           110 |            110 |                    96
+(1 row)
+
+   sku   |    nama_produk     | kategori_produk | lokasi_simpan | batas_simpan_hari | satuan 
+---------+--------------------+-----------------+---------------+-------------------+--------
+ BR01001 | Brownies (Skat)    | Brownies        | etalase       |                 3 | pcs
+ BR01002 | Brownies (K20cm)   | Brownies        | etalase       |                 3 | pcs
+ BR1002  | Brownies Box       | Brownies        | etalase       |                 3 | box
+ CC01001 | Cupcake Chocolate  | Cupcake         | etalase       |                 3 | pcs
+ CC01002 | Cupcake Red Velvet | Cupcake         | etalase       |                 3 | pcs
+(5 rows)
+

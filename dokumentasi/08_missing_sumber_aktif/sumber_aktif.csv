@@ -1,0 +1,5 @@
+﻿Sumber,File,Jumlah_Baris
+stok,D:\toko-kue-bigdat\data\raw_sources\Data_harian.csv,73590
+master_sku,D:\toko-kue-bigdat\data\raw_sources\Master_sku.csv,110
+cuaca,D:\toko-kue-bigdat\data\prepared_sources\api\5a03f0ae7df7f35fce3335b67e849736f1783f27399c8aff59d0fa16a827c052\cuaca_api_dan_riwayat.csv,669
+kalender,D:\toko-kue-bigdat\data\prepared_sources\api\b422e269ed4fdc807ebec0aa8f7432553338641a2256a76e24048942b984c104\kalender_api_dan_resmi.csv,669

@@ -1,0 +1,4 @@
+model_a,model_b,selisih_wape,batas_bawah_95,batas_atas_95,berarti,yang_lebih_baik
+ma7,xgb_tanpa_eksternal,0.04446434402838295,0.03449956794176769,0.054754434685161876,True,xgb_tanpa_eksternal
+ma7,xgb_dengan_eksternal,0.04498800706261563,0.03562195038288656,0.054987188094334054,True,xgb_dengan_eksternal
+xgb_tanpa_eksternal,xgb_dengan_eksternal,0.0005236630342326795,-0.0027379762352075453,0.0037178862777580007,False,xgb_dengan_eksternal

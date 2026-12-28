@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; bgcolor="white"; pad=0.25; nodesep=0.3; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#e6f3f1", color="#00897B", penwidth=1.2, margin="0.15,0.08"];
+  edge [color="#5a4a46", arrowsize=0.7];
+  a [label="sync_sumber_api\n15 mnt"]; b [label="ingestion_raw\n15 mnt"]; c [label="transform_clean\n20 mnt"];
+  d [label="quality_gate\n5 mnt", fillcolor="#fff3e0", color="#B36A00"]; e [label="muat_dim_produk\n5 mnt"]; f [label="muat_dwh\n15 mnt"];
+  g [label="validasi_dwh\n5 mnt"]; h [label="latih_model\n45 mnt", fillcolor="#eeeaf7", color="#6F5BB5"];
+  a->b->c->d->e->f->g->h; }

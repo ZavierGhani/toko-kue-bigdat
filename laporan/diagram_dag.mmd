@@ -1,0 +1,11 @@
+flowchart LR
+    T1["sync_sumber_api<br/>15 menit"] --> T2["ingestion_raw<br/>15 menit"]
+    T2 --> T3["transform_clean<br/>20 menit"]
+    T3 --> T4["quality_gate<br/>5 menit"]
+    T4 --> T5["muat_dim_produk<br/>5 menit"]
+    T5 --> T6["muat_dwh<br/>15 menit"]
+    T6 --> T7["validasi_dwh<br/>5 menit"]
+    T7 --> T8["latih_model<br/>45 menit"]
+    N["Jadwal 02:00 WITA · retry 1 kali, jeda 5 menit · max_active_runs 1"]
+    style T4 fill:#f8d7da,stroke:#c0392b,stroke-width:2px
+    style N fill:#ffffff,stroke:#ffffff

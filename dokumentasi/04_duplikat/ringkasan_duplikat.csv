@@ -1,0 +1,5 @@
+﻿Sumber,Total_Baris,Duplikat_Penuh_Tambahan,Baris_Dengan_Kunci_Berulang,Kunci
+stok,73590,0,0,Tanggal + SKU
+master_sku,110,0,0,SKU
+cuaca,669,0,0,datetime
+kalender,669,0,0,tanggal

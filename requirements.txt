@@ -1,0 +1,14 @@
+# Dependensi Python proyek. Airflow 2.9.3 sudah membawa dependensi dasarnya;
+# paket di bawah ini ditambahkan lewat _PIP_ADDITIONAL_REQUIREMENTS di docker-compose.yml.
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+minio
+openpyxl
+requests
+scikit-learn
+xgboost
+scipy
+streamlit
+plotly

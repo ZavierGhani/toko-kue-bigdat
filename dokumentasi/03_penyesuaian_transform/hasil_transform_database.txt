@@ -1,0 +1,37 @@
+BEGIN
+CREATE TABLE
+CREATE TABLE
+powershell : psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:7: NOTICE:  relation "transform_run" already exists, skipping
+At line:1 char:1
++ powershell -NoProfile -ExecutionPolicy Bypass -File ".\Run_Transform. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:/docker-en...xists, skipping:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:14: NOTICE:  relation "transform_issue" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:19: NOTICE:  relation "clean_snapshot" already exists, skipping
+CREATE TABLE
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "ingestion_file_id" of relation "staging_stok_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "nomor_baris_file" of relation "staging_stok_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "source_payload" of relation "staging_stok_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "ingestion_file_id" of relation "staging_master_sku_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "nomor_baris_file" of relation "staging_master_sku_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "source_payload" of relation "staging_master_sku_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "ingestion_file_id" of relation "staging_cuaca_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "nomor_baris_file" of relation "staging_cuaca_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "source_payload" of relation "staging_cuaca_clean" already exists, skipping
+DO
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "ingestion_file_id" of relation "staging_kalender_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "nomor_baris_file" of relation "staging_kalender_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:26: NOTICE:  column "source_payload" of relation "staging_kalender_clean" already exists, skipping
+ALTER TABLE
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:27: NOTICE:  column "selisih_stok_manual" of relation "staging_stok_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:27: NOTICE:  column "stok_akhir_tercatat" of relation "staging_stok_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:28: NOTICE:  column "daya_tahan" of relation "staging_master_sku_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:28: NOTICE:  column "satuan" of relation "staging_master_sku_clean" already exists, skipping
+ALTER TABLE
+ALTER TABLE
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:29: NOTICE:  column "atribut_jenjang" of relation "staging_kalender_clean" already exists, skipping
+psql:/docker-entrypoint-initdb.d/06_transform_quality.sql:30: NOTICE:  relation "uq_stok_clean_tanggal_sku" already exists, skipping
+CREATE INDEX
+COMMIT

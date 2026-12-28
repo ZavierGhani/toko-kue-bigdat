@@ -1,0 +1,30 @@
+﻿KEPUTUSAN PENANGANAN MISSING VALUE
+
+1. Stok_Akhir_Manual
+Kosong berarti tidak ada pencatatan manual yang tersedia.
+Tidak diisi nol dan tidak menggantikan stok akhir sistem secara otomatis.
+
+2. Cuaca
+severerisk tidak digunakan karena seluruh nilainya kosong pada pemeriksaan awal.
+preciptype tidak menjadi fitur model. Nilai kosong tidak otomatis berarti tidak hujan.
+Kelengkapan fitur numerik cuaca diperiksa melalui validasi pipeline.
+
+3. Kalender nasional
+nama_libur dan nama_cuti_bersama boleh kosong ketika indikator terkait tidak aktif.
+Jika indikator aktif tetapi nama kosong, perlu pemeriksaan sumber.
+
+4. Kalender sekolah
+Nilai belum terverifikasi tetap NULL, bukan false.
+Penanganan untuk input model ditentukan pada tahap preprocessing tanpa
+menghilangkan informasi bahwa status tersebut belum diketahui.
+
+5. Ujian
+Indikator masa ujian dan jenis ujian tidak digunakan dalam analisis/model.
+Kolom lama dapat tetap tersimpan sebagai arsip.
+
+6. Ramadan
+is_ramadhan terpisah dari is_libur_sekolah.
+Ramadan tidak otomatis membuat indikator libur sekolah bernilai true.
+
+Catatan ini mendokumentasikan keputusan; tidak mengubah dataset atau database.
+Profil missing value awal perlu dibedakan dari kondisi sumber aktif terbaru.

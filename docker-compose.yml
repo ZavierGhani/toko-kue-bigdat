@@ -1,0 +1,134 @@
+services:
+  # ---------- DATA LAKE ----------
+  # Catatan: image minio/minio dan minio/mc sudah dihapus dari Docker Hub,
+  # jadi dipakai image dari Chainguard (isinya MinIO yang sama).
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0"   # jalan sebagai root supaya volume bisa ditulis (cukup untuk lokal)
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Console web
+    volumes:
+      - minio_data:/data
+
+  # Membuat bucket otomatis: raw, archive, rejected, backup
+  # (mengulang percobaan sampai MinIO siap)
+  minio-init:
+    image: cgr.dev/chainguard/minio-client:latest-dev
+    user: "0:0"
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
+        echo 'Menunggu MinIO siap...'; sleep 3;
+      done &&
+      mc mb --ignore-existing local/raw local/archive local/rejected local/backup &&
+      echo 'Bucket siap'
+      "
+
+  # ---------- DATA WAREHOUSE ----------
+  dwh-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DWH_USER}
+      POSTGRES_PASSWORD: ${DWH_PASSWORD}
+      POSTGRES_DB: ${DWH_DB}
+    ports:
+      - "5433:5432"
+    volumes:
+      - dwh_data:/var/lib/postgresql/data
+      # Saat volume masih kosong, image postgres menjalankan sql/init/00_bangun_dwh.sql satu kali.
+      # Skrip itu memanggil berkas di /sql dengan urutan yang benar. Berkas pemuatan data (11, 12)
+      # sengaja tidak ikut, karena database baru belum berisi data; keduanya dijalankan pipeline.
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DWH_USER} -d ${DWH_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------- ORKESTRASI ----------
+  airflow-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD}
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_meta:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow:
+    image: apache/airflow:2.9.3
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+      dwh-db:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD}@airflow-db/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: pandas sqlalchemy psycopg2-binary minio openpyxl requests scikit-learn xgboost==3.4.1 scipy matplotlib
+      # Koneksi yang dipakai kode ETL
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      DWH_HOST: dwh-db
+      DWH_PORT: "5432"
+      DWH_USER: ${DWH_USER}
+      DWH_PASSWORD: ${DWH_PASSWORD}
+      DWH_DB: ${DWH_DB}
+      # Pengatur uji pipeline (opsional, bisa diisi di .env)
+      OLILACAKES_SIMULATE_API_FAILURE: ${OLILACAKES_SIMULATE_API_FAILURE:-0}
+      OLILACAKES_RETRY_DELAY_MINUTES: ${OLILACAKES_RETRY_DELAY_MINUTES:-5}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./sql:/opt/airflow/sql:ro
+      - ./data:/opt/airflow/data
+      - ./logs:/opt/airflow/logs
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username ${AIRFLOW_ADMIN_USER} --password ${AIRFLOW_ADMIN_PASSWORD}
+      --firstname Admin --lastname User --role Admin --email admin@example.com || true;
+      airflow scheduler & exec airflow webserver"
+
+  dashboard:
+    build: ./dashboard
+    container_name: olilacakes-dashboard
+    depends_on:
+      dwh-db:
+        condition: service_healthy
+    environment:
+      DWH_HOST: dwh-db
+      DWH_PORT: "5432"
+      DWH_USER: ${DWH_USER}
+      DWH_PASSWORD: ${DWH_PASSWORD}
+      DWH_DB: ${DWH_DB}
+    volumes:
+      - ./dashboard:/app
+      - ./src:/app/src:ro          # berbagi kode fitur dengan pipeline ML, agar tidak ada dua versi
+      - ./data:/app/data:ro        # berkas model hasil pelatihan
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+volumes:
+  minio_data:
+  dwh_data:
+  airflow_meta:

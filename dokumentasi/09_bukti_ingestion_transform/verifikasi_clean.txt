@@ -1,0 +1,39 @@
+Pager usage is off.
+ batch_id | rule_version | status | errors | warnings | penyesuaian_manual_terjelaskan 
+----------+--------------+--------+--------+----------+--------------------------------
+       11 | clean-v1.2.0 | SUKSES | 0      | 0        | 1332
+        8 | clean-v1.2.0 | SUKSES | 0      | 0        | 1332
+        6 | clean-v1.2.0 | SUKSES | 0      | 0        | 1332
+(3 rows)
+
+ batch_id |   sumber   | file_id |                              sha256                              
+----------+------------+---------+------------------------------------------------------------------
+       11 | stok       | 1       | 362dfdaf6ac81de61b8d1bd8671df36631a242d3113f0243b22d2c46078f06f5
+       11 | cuaca      | 19      | 5a03f0ae7df7f35fce3335b67e849736f1783f27399c8aff59d0fa16a827c052
+       11 | kalender   | 16      | b422e269ed4fdc807ebec0aa8f7432553338641a2256a76e24048942b984c104
+       11 | master_sku | 2       | d19d447457c7216ce2b96779d72de9a6f48d886fd525aa5efae7a16ddfdc5d6b
+(4 rows)
+
+   sumber   | jumlah_baris 
+------------+--------------
+ stok       |        73590
+ master_sku |          110
+ cuaca      |          669
+ kalender   |          669
+(4 rows)
+
+DO
+  tanggal   |   sku   | terjual | jumlah_ditarik | penjualan_pelanggan | sell_through | flag_habis 
+------------+---------+---------+----------------+---------------------+--------------+------------
+ 2025-01-04 | BR1002  |      26 |             12 |                  14 |       0.1609 | f
+ 2025-01-04 | CC01001 |     111 |             67 |                  44 |       0.1872 | f
+ 2025-01-04 | CE01005 |      20 |              7 |                  13 |       0.3333 | f
+ 2025-01-04 | CE01008 |      14 |             12 |                   2 |       0.0667 | f
+ 2025-01-04 | CE01013 |       6 |              1 |                   5 |       0.3846 | f
+(5 rows)
+
+ total_hari | hari_ramadhan | hari_libur_sekolah | irisan_keduanya | sekolah_belum_terverifikasi 
+------------+---------------+--------------------+-----------------+-----------------------------
+        669 |            60 |                 56 |              12 |                         613
+(1 row)
+

@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.3; nodesep=0.4; ranksep=0.45; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#7a6a66", fillcolor="#fbf6f3", penwidth=1.2, margin="0.18,0.10"];
+  edge [color="#7a6a66", arrowsize=0.7, penwidth=1.1, fontname="DejaVu Sans", fontsize=9, fontcolor="#5a4a46"];
+  subgraph cluster_src { label="Sumber data"; rank=same; fontname="DejaVu Sans Bold"; fontsize=12; style="rounded,dashed"; color="#b8a9a4";
+    csv1 [label="CSV stok harian\n110 SKU, 669 hari"]; csv2 [label="CSV master produk"];
+    om [label="Open-Meteo API\ncuaca harian (JSON)"]; nd [label="Nager.Date API +\nkalender resmi"]; }
+  subgraph cluster_ing { label="Ingestion"; fontname="DejaVu Sans Bold"; fontsize=12; style="rounded,dashed"; color="#b8a9a4";
+    sync [label="Sinkron API\nfallback ke snapshot"]; ing [label="Ingestion raw\nSHA-256 + manifest"]; }
+  lake [label="Data lake MinIO\nraw (sumber + arsip API) · backup", fillcolor="#f3e6ef", color="#C9375F"];
+  subgraph cluster_etl { label="ETL"; fontname="DejaVu Sans Bold"; fontsize=12; style="rounded,dashed"; color="#b8a9a4";
+    raw [label="staging raw\n(teks apa adanya)"]; tr [label="Transform +\naturan kualitas"]; qg [label="Quality gate\n5 pemeriksaan", fillcolor="#fff3e0", color="#B36A00"]; }
+  dwh [label="Data warehouse PostgreSQL\nskema dw: 5 fakta, 11 dimensi", fillcolor="#e6f3f1", color="#00897B"];
+  mart [label="Data mart\nview siap pakai"];
+  ml [label="Machine learning\nbaseline vs XGBoost", fillcolor="#eeeaf7", color="#6F5BB5"];
+  dash [label="Dashboard Streamlit\nKPI · grafik · simulasi"];
+  ins [label="Insight dan\nrekomendasi produksi", fillcolor="#fbeaea", color="#C9375F"];
+  csv1 -> ing; csv2 -> ing; om -> sync; nd -> sync; sync -> ing;
+  ing -> lake; ing -> raw; raw -> tr -> qg; qg -> dwh [label="lolos"]; rej [label="Reject log\nbatch ditolak, DWH tidak disentuh", fillcolor="#fff3e0", color="#B36A00"]; qg -> rej [label="ditolak", style=dashed];
+  dwh -> mart; mart -> ml; ml -> dwh [label="prediksi", style=dashed]; mart -> dash; dash -> ins;
+  air [label="Apache Airflow: jadwal harian 02:00 WITA, retry, log_etl", shape=note, fillcolor="#f7f7f7"];
+  air -> sync [style=dotted, arrowhead=none]; {rank=same; dwh; rej;} {rank=same; mart; ml;} {rank=same; dash; ins;}
+}

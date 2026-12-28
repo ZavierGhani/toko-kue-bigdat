@@ -1,0 +1,38 @@
+ table_name  |       column_name       |     data_type     | is_nullable 
+-------------+-------------------------+-------------------+-------------
+ dim_produk  | produk_key              | integer           | NO
+ dim_produk  | sku                     | character varying | NO
+ dim_produk  | nama_produk             | character varying | NO
+ dim_produk  | ukuran_varian           | character varying | YES
+ dim_produk  | harga_jual              | numeric           | YES
+ dim_produk  | satuan                  | character varying | YES
+ dim_produk  | kategori_key            | integer           | NO
+ dim_produk  | jenis_kue_key           | integer           | NO
+ dim_produk  | lokasi_simpan_key       | integer           | YES
+ dim_produk  | batas_simpan_hari       | smallint          | YES
+ dim_tanggal | tanggal_key             | integer           | NO
+ dim_tanggal | tanggal                 | date              | NO
+ dim_tanggal | nama_hari               | character varying | NO
+ dim_tanggal | hari_dalam_minggu       | smallint          | NO
+ dim_tanggal | hari_dalam_bulan        | smallint          | NO
+ dim_tanggal | is_weekend              | boolean           | NO
+ dim_tanggal | is_libur_sekolah        | boolean           | YES
+ dim_tanggal | libur_key               | integer           | NO
+ dim_tanggal | ujian_key               | integer           | NO
+ dim_tanggal | minggu_key              | integer           | NO
+ dim_tanggal | bulan_key               | integer           | NO
+ dim_tanggal | is_cuti_bersama         | boolean           | YES
+ dim_tanggal | nama_cuti_bersama       | text              | YES
+ dim_tanggal | status_kalender_sekolah | text              | YES
+ dim_tanggal | is_ramadhan             | boolean           | YES
+ dim_tanggal | dasar_libur_sekolah     | text              | YES
+(26 rows)
+
+       tabel        | baris 
+--------------------+-------
+ fact_stokharian    |     0
+ fact_cuacaharian   |     0
+ fact_kejadianstok  |     0
+ fact_agregatproduk |     0
+(4 rows)
+

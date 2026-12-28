@@ -1,0 +1,37 @@
+{
+  "ramadan2025": {
+    "url": "https://gurudikdas.kemendikdasmen.go.id/news/perubahan-kalender-pembelajaran-di-bulan-ramadan-tahun-20251466h",
+    "cakupan": "Nasional SD/SMP/SMA",
+    "status": "primer; tanggal libur eksplisit; SEB Maret 2025"
+  },
+  "ramadan2026": {
+    "url": "https://www.kemendikdasmen.go.id/download/file/1648",
+    "cakupan": "Nasional SD/SMP/SMA",
+    "status": "primer; SEB 5/2026, 2/2026, 400.1/857/SJ; hlm 3-4"
+  },
+  "sma2526": {
+    "url": "https://web.sman2banjarbaru.sch.id/wp-content/uploads/2025/06/KALDIK-2025-2026.pdf",
+    "cakupan": "SMA Kalimantan Selatan; pedoman 2025/2026",
+    "status": "primer; dipublikasikan SMAN 2 Banjarbaru; pasal 13 dan lampiran I; rentang asesmen adalah jendela pedoman, bukan bukti ujian setiap hari"
+  },
+  "sd2526_kandidat": {
+    "url": "https://id.scribd.com/document/927485103/Kalender-Pendidikan-Tahun-2025-2026",
+    "cakupan": "KKKSD Kota Banjarbaru 2025/2026",
+    "status": "salinan pihak ketiga; perlu validasi publikasi resmi/revisi; tanggal libur nasional 2026 dalam dokumen tidak dipakai"
+  },
+  "smp2425_kandidat": {
+    "url": "https://id.scribd.com/document/783239663/01-KALDIK-24-25",
+    "cakupan": "SMP Plus Citra Madinatul Ilmi",
+    "status": "rencana sekolah; judul 2023/2024 tetapi tabel 2024/2025; tidak dipakai sebagai kalender seluruh SMP"
+  },
+  "sdsmp2627_kandidat": {
+    "url": "https://www.alazharbanjarbaru.sch.id/kalender-pendidikan-2026-2027",
+    "cakupan": "SD Islam Al Azhar 37 dan SMP Islam Al Azhar 47 Banjarbaru",
+    "status": "publikasi sekolah; belum berhasil mengekstrak tanggal kalender; tidak digeneralisasi ke seluruh kota"
+  },
+  "sd2627_kandidat": {
+    "url": "https://sdn3bangkalbjb.blogspot.com/p/masuk-sekolah.html",
+    "cakupan": "SDN 3 Bangkal Banjarbaru",
+    "status": "merujuk SE Disdik 400.3.5.1/1885/PSD/Disdik; tanggal awal libur 29 Juni dan masuk 13 Juli 2026; dokumen lengkap belum ditemukan"
+  }
+}

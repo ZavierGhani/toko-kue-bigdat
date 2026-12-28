@@ -1,0 +1,43 @@
+Pager usage is off.
+ batch_id | rule_version | status | errors | warnings | penyesuaian_manual_terjelaskan 
+----------+--------------+--------+--------+----------+--------------------------------
+        4 | clean-v1.1.0 | SUKSES | 0      | 0        | 1332
+        3 | clean-v1.0.0 | SUKSES | 0      | 0        | 1332
+(2 rows)
+
+ batch_id |   sumber   | file_id |                              sha256                              
+----------+------------+---------+------------------------------------------------------------------
+        4 | stok       | 1       | 362dfdaf6ac81de61b8d1bd8671df36631a242d3113f0243b22d2c46078f06f5
+        4 | cuaca      | 3       | 4686b006250a306ec16d51d957096123a44374db2f7d10138e824318e4051fba
+        4 | kalender   | 8       | e3b5d4f2df7f653eacab9cc48b56b790a49cb324248b385a0ff923c2425adc62
+        4 | master_sku | 2       | d19d447457c7216ce2b96779d72de9a6f48d886fd525aa5efae7a16ddfdc5d6b
+(4 rows)
+
+   sumber   | jumlah_baris 
+------------+--------------
+ stok       |        73590
+ master_sku |          110
+ cuaca      |          669
+ kalender   |          669
+(4 rows)
+
+DO
+  tanggal   |   sku   | terjual | jumlah_ditarik | penjualan_pelanggan | sell_through | flag_habis 
+------------+---------+---------+----------------+---------------------+--------------+------------
+ 2025-01-04 | BR1002  |      26 |             12 |                  14 |       0.1609 | f
+ 2025-01-04 | CC01001 |     111 |             67 |                  44 |       0.1872 | f
+ 2025-01-04 | CE01005 |      20 |              7 |                  13 |       0.3333 | f
+ 2025-01-04 | CE01008 |      14 |             12 |                   2 |       0.0667 | f
+ 2025-01-04 | CE01013 |       6 |              1 |                   5 |       0.3846 | f
+(5 rows)
+
+ ujian_belum_terverifikasi | libur_sekolah_belum_terverifikasi | ada_libur_minimal_satu_jenjang 
+---------------------------+-----------------------------------+--------------------------------
+                       669 |                               613 |                             56
+(1 row)
+
+ total_baris | pelanggan_terisi | manual_terisi | centang_terisi | salah_penjualan | salah_flag 
+-------------+------------------+---------------+----------------+-----------------+------------
+       73590 |            73590 |          1335 |              0 |               0 |          0
+(1 row)
+

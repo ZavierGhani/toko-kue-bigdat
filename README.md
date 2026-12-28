@@ -67,7 +67,7 @@ dashboard/       aplikasi Streamlit, gaya tampilan, modul simulasi, aset, Docker
 data/            dataset sumber, snapshot sumber eksternal, keluaran ML
 dokumentasi/     bukti validasi tiap tahap, disaster recovery, verifikasi ML, uji skala dan 5V
 tools/           skrip uji skala
-laporan/         laporan UAS (Word) dan berkas diagram
+laporan/         laporan UAS (Word), presentasi (PowerPoint), dan berkas diagram
 Run_*.ps1        skrip penjalan untuk Windows PowerShell
 ```
 

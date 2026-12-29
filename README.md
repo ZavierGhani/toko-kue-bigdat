@@ -34,6 +34,8 @@ Seluruh tahap dari sinkronisasi API sampai pelatihan model berjalan otomatis set
 
 Libur sekolah hanya terisi untuk hari yang terverifikasi (56 hari positif). Nilai kosong berarti belum terverifikasi, bukan 0.
 
+**Catatan kerahasiaan data:** CSV stok harian, master produk, data hasil pembersihan, model terlatih, dan detail per produk tidak diunggah ke repo ini karena data toko bersifat rahasia. Untuk menjalankan pipeline, letakkan `Data_harian.csv` dan `Master_sku.csv` di `data/raw_sources/`.
+
 ## Aturan bisnis utama
 
 - `penjualan_pelanggan = terjual - jumlah_ditarik` (target model)

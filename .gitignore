@@ -35,3 +35,12 @@ data/backup_staging/
 
 # Screenshot mentah untuk laporan (versi yang dipakai ada di laporan/img)
 sumber/
+
+# Data toko bersifat rahasia, tidak diunggah ke repo publik
+data/raw_sources/Data_harian.csv
+data/raw_sources/Master_sku.csv
+data/export_clean/
+data/ml_output/error_per_sku.csv
+data/ml_output/models/
+dokumentasi/06_kelengkapan_kesinambungan/detail_selisih_stok.csv
+dokumentasi/06_kelengkapan_kesinambungan/detail_tanggal_hilang.csv
